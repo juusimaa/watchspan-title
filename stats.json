@@ -1,7 +1,10 @@
 {
-  "films": 148740,
-  "shows": 38655,
-  "films_with_length": 97812,
-  "titles_with_year": 180654,
-  "titles_with_finnish_name": 20720
+  "films": 148736,
+  "shows": 38653,
+  "films_with_length": 97811,
+  "titles_with_year": 180647,
+  "titles_with_english_name": 183330,
+  "titles_with_original_name": 138118,
+  "titles_with_finnish_name": 20725,
+  "shrunk": null
 }
