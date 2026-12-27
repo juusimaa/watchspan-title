@@ -1,5 +1,6 @@
 import datetime
 import hashlib
+import http.client
 import json
 import lzma
 import sqlite3
@@ -44,7 +45,7 @@ class Reading(unittest.TestCase):
         self.assertEqual(build.rows("?item", answers("?item\tx\n<a>\t1\n<b>\t2\n", 2)), [["<a>", "1"], ["<b>", "2"]])
 
     def test_refuses_half_an_answer(self):
-        for body, count in (("?item\n" + "<a>\n" * 50, 100), ("?item\n<a>\n<b", 2), ("?item\tx\n<a>\n", 1), ("oops", 0), ("", 0)):
+        for body, count in (("?item\n" + "<a>\n" * 50, 100), ("?item\n<a>\n<b", 2), ("?item\tx\n<a>\n", 1), ("oops", 0), ("", 0), ("?item\n", 0)):
             with self.subTest(body[:20]), self.assertRaises(BuildError):
                 build.rows("?item", answers(body, count))
 
@@ -56,6 +57,12 @@ class Reading(unittest.TestCase):
         self.assertEqual(build.value(r'"Say \"hi\"\\"@en'), 'Say "hi"\\')
         self.assertEqual(build.language('"a@b"@be-tarask'), "be-tarask")
         self.assertEqual(build.language('"169"'), "")
+
+    def test_tries_again_after_a_hiccup(self):
+        answer = mock.MagicMock()
+        answer.__enter__.return_value.read.side_effect = [http.client.IncompleteRead(b"?it"), b"?item\n"]
+        with mock.patch("urllib.request.urlopen", return_value=answer), mock.patch("time.sleep"):
+            self.assertEqual(build.download("x"), "?item\n")
 
     def test_gives_up_after_three_refusals(self):
         refusal = lambda *a, **k: (_ for _ in ()).throw(
@@ -143,7 +150,8 @@ class Checking(unittest.TestCase):
     def test_shrunken_list(self):
         self.assertEqual(build.problems(self.titles * 90, {"films": 100}, []), [])
         self.assertEqual(build.problems(self.titles * 89, {"films": 100}, []), ["films fell from 100 to 89"])
-        self.assertTrue(build.problems(self.titles, {"titles_with_finnish_name": 5}, []))
+        for name in ("finnish", "english", "original"):
+            self.assertTrue(build.problems(self.titles, {f"titles_with_{name}_name": 5}, []))
 
     def test_known_titles(self):
         for change in ({"id": 2}, {"year": 1996}, {"name": "Heatt"}, {"kind": "show"}, {"tvmaze": 4}):
@@ -170,6 +178,22 @@ class Writing(unittest.TestCase):
             self.assertEqual(database.execute("SELECT * FROM info").fetchall(), [("2027-01-04.0317", 1, 0)])
             self.assertEqual(database.execute("PRAGMA user_version").fetchone(), (build.FORMAT,))
             database.close()
+
+    def test_an_accepted_shrink_is_remembered(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(build, "HERE", Path(folder)), \
+                mock.patch.object(build, "fetch", return_value=facts()), \
+                mock.patch.object(build, "join", return_value=[film()]):
+            def run(*extra):
+                with mock.patch("sys.argv", ["build", f"{folder}/out", "--url-prefix", "x", *extra]), mock.patch("builtins.print"):
+                    build.main()
+                return json.loads(Path(folder, "out", "manifest.json").read_text())
+            Path(folder, "known_titles.json").write_text("[]")
+            Path(folder, "stats.json").write_text('{"films": 100}')
+            with self.assertRaisesRegex(SystemExit, "films fell"):
+                run()
+            smaller = run("--accept-shrink")
+            self.assertEqual(smaller["shrunk"], smaller["version"])
+            self.assertEqual(run()["shrunk"], smaller["version"])
 
     def test_a_failed_build_writes_nothing(self):
         with tempfile.TemporaryDirectory() as folder, mock.patch.object(build, "HERE", Path(folder)), \

@@ -24,22 +24,28 @@ jobs:
       SHRINK: ${{ inputs.accept_shrink && '--accept-shrink' || '' }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main # so that running a failed job again starts from the newest counts
       - run: python3 -m unittest
       - name: Build and check the list
         run: python3 build_titles.py out --url-prefix "https://github.com/$GITHUB_REPOSITORY/releases/download" $SHRINK
-      - name: Publish it
+      - name: Upload it as a draft
         run: |
+          gh release list --json tagName,isDraft --jq '.[] | select(.isDraft) | .tagName' |
+            while read -r tag; do gh release delete "$tag" --yes; done
           version=$(jq -r .version out/manifest.json)
           notes="$(jq -r '"\(.films) films and \(.shows) shows."' out/manifest.json) Data from Wikidata, CC0."
-          gh release create "$version" out/* --draft --target "$GITHUB_SHA" --title "$version" --notes "$notes"
-          gh release edit "$version" --draft=false --latest
+          gh release create "$version" out/* --draft --target main --title "$version" --notes "$notes"
       - name: Save the counts for next week's check
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats.json
           git commit --allow-empty -m "data: counts of $(jq -r .version out/manifest.json)"
-          git push
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Publish it
+        run: gh release edit "$(jq -r .version out/manifest.json)" --draft=false --latest
       - name: Keep the last 8 lists
         run: |
           gh release list --limit 100 --exclude-drafts --json tagName --jq '.[8:][].tagName' |

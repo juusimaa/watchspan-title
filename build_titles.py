@@ -9,6 +9,7 @@ Writes nothing if any query or check fails.
 import argparse
 import datetime
 import hashlib
+import http.client
 import json
 import lzma
 import re
@@ -113,7 +114,7 @@ def download(query: str, tries: int = 3) -> str:
             retry_after = error.headers.get("Retry-After", "")
             wait = min(int(retry_after), 300) if retry_after.isdigit() else 20 * attempt
             problem = f"HTTP {error.code}: {error.read()[:300]!r}"
-        except OSError as error:
+        except (OSError, http.client.HTTPException) as error:
             wait, problem = 20 * attempt, repr(error)
         if attempt < tries:
             time.sleep(wait)
@@ -127,6 +128,8 @@ def rows(select: str, get=download) -> list[list[str]]:
     if lines.pop() != "" or not lines or not lines[0].startswith("?"):
         raise BuildError("Wikidata's answer was cut off or is not a table")
     found = [line.split("\t") for line in lines[1:]]
+    if not found:
+        raise BuildError("Wikidata found nothing")
     columns = lines[0].count("\t") + 1
     if any(len(row) != columns for row in found):
         raise BuildError("Wikidata's answer has a broken row")
@@ -258,6 +261,8 @@ def statistics(titles: list[Title]) -> dict[str, int]:
         "shows": len(titles) - len(films),
         "films_with_length": sum(t.minutes is not None for t in films),
         "titles_with_year": sum(t.year is not None for t in titles),
+        "titles_with_english_name": sum(t.en is not None for t in titles),
+        "titles_with_original_name": sum(t.original is not None for t in titles),
         "titles_with_finnish_name": sum(t.fi is not None for t in titles),
     }
 
@@ -319,7 +324,7 @@ def write_database(titles: list[Title], version: str, path: Path) -> None:
     database.close()
 
 
-def publishable(titles: list[Title], version: str, url_prefix: str, accept_shrink: bool = False) -> tuple[str, bytes, dict]:
+def publishable(titles: list[Title], version: str, url_prefix: str, shrunk: str | None = None) -> tuple[str, bytes, dict]:
     """The name and contents of the compressed list, and its manifest."""
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "titles.sqlite"
@@ -333,8 +338,9 @@ def publishable(titles: list[Title], version: str, url_prefix: str, accept_shrin
         "format": FORMAT, "version": version, "url": f"{url_prefix.rstrip('/')}/{version}/{name}",
         "compressedBytes": len(packed), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
         "films": counts["films"], "shows": counts["shows"],
-        # Tells the app that a much smaller list is on purpose. It refuses one otherwise.
-        "shrinkAccepted": accept_shrink}
+        # The last version that was much smaller on purpose. The app refuses a much smaller list
+        # unless its own is older than this.
+        "shrunk": shrunk}
 
 
 def main() -> None:
@@ -347,19 +353,20 @@ def main() -> None:
     now = datetime.datetime.now(datetime.UTC)
     today, version = now.date(), now.strftime("%Y-%m-%d.%H%M")
     stats = HERE / "stats.json"
-    old = json.loads(stats.read_text()) if stats.exists() and not options.accept_shrink else None
+    old = json.loads(stats.read_text()) if stats.exists() else {}
+    shrunk = version if options.accept_shrink else old.pop("shrunk", None)
     try:
         titles = join(fetch(today), today)
-        found = problems(titles, old, json.loads((HERE / "known_titles.json").read_text()))
+        found = problems(titles, None if options.accept_shrink else old, json.loads((HERE / "known_titles.json").read_text()))
         if found:
             raise BuildError("; ".join(found))
-        name, packed, manifest = publishable(titles, version, options.url_prefix, options.accept_shrink)
+        name, packed, manifest = publishable(titles, version, options.url_prefix, shrunk)
     except BuildError as error:
         sys.exit(f"Not published: {error}")
     options.out.mkdir(parents=True, exist_ok=True)
     (options.out / name).write_bytes(packed)
     (options.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    stats.write_text(json.dumps(statistics(titles), indent=2) + "\n")
+    stats.write_text(json.dumps(statistics(titles) | {"shrunk": shrunk}, indent=2) + "\n")
     print(json.dumps(manifest | statistics(titles), indent=2))
 
 

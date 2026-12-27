@@ -5,6 +5,7 @@ import unicodedata
 
 LETTERS = str.maketrans({
     "ø": "o", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "æ": "ae", "œ": "oe", "ß": "ss", "ı": "i",
+    "ς": "σ",  # only at the end of a word, so capitals would differ
     "½": " 1/2",
 })
 
