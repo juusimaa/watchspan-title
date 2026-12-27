@@ -167,6 +167,7 @@ class Writing(unittest.TestCase):
             for typed in ('"spiderman"', '"spider" "m" *', '"hama" *'):
                 self.assertEqual(database.execute("SELECT rowid FROM search WHERE search MATCH ?", (typed,)).fetchall(), [(1,)])
             self.assertEqual(database.execute("SELECT key FROM names ORDER BY key").fetchall(), [("hamahakkimies",), ("spider man",)])
+            self.assertEqual(database.execute("SELECT * FROM info").fetchall(), [("2027-01-04.0317", 1, 0)])
             self.assertEqual(database.execute("PRAGMA user_version").fetchone(), (build.FORMAT,))
             database.close()
 

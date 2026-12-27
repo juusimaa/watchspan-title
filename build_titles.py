@@ -282,6 +282,7 @@ def problems(titles: list[Title], old: dict[str, int] | None, known: list[dict])
 # Writing
 
 SCHEMA = """
+CREATE TABLE info (version TEXT NOT NULL, films INTEGER NOT NULL, shows INTEGER NOT NULL);
 CREATE TABLE titles (
   id INTEGER PRIMARY KEY,
   kind INTEGER NOT NULL,
@@ -297,10 +298,12 @@ CREATE VIRTUAL TABLE search USING fts5(
 """
 
 
-def write_database(titles: list[Title], path: Path) -> None:
+def write_database(titles: list[Title], version: str, path: Path) -> None:
     database = sqlite3.connect(path)
     database.executescript(SCHEMA)
     database.execute(f"PRAGMA user_version = {FORMAT}")
+    counts = statistics(titles)
+    database.execute("INSERT INTO info VALUES (?, ?, ?)", (version, counts["films"], counts["shows"]))
     for t in titles:
         database.execute("INSERT INTO titles VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", (
             t.id, int(t.kind == "show"), t.en, t.fi, t.original, t.year, t.minutes, t.tvmaze, t.popularity))
@@ -316,11 +319,11 @@ def write_database(titles: list[Title], path: Path) -> None:
     database.close()
 
 
-def publishable(titles: list[Title], version: str, url_prefix: str) -> tuple[str, bytes, dict]:
+def publishable(titles: list[Title], version: str, url_prefix: str, accept_shrink: bool = False) -> tuple[str, bytes, dict]:
     """The name and contents of the compressed list, and its manifest."""
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "titles.sqlite"
-        write_database(titles, path)
+        write_database(titles, version, path)
         data = path.read_bytes()
     # iOS unpacks this as NSData.CompressionAlgorithm.lzma, which is made for preset 6.
     packed = lzma.compress(data, preset=6)
@@ -329,7 +332,9 @@ def publishable(titles: list[Title], version: str, url_prefix: str) -> tuple[str
     return name, packed, {
         "format": FORMAT, "version": version, "url": f"{url_prefix.rstrip('/')}/{version}/{name}",
         "compressedBytes": len(packed), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
-        "films": counts["films"], "shows": counts["shows"]}
+        "films": counts["films"], "shows": counts["shows"],
+        # Tells the app that a much smaller list is on purpose. It refuses one otherwise.
+        "shrinkAccepted": accept_shrink}
 
 
 def main() -> None:
@@ -348,7 +353,7 @@ def main() -> None:
         found = problems(titles, old, json.loads((HERE / "known_titles.json").read_text()))
         if found:
             raise BuildError("; ".join(found))
-        name, packed, manifest = publishable(titles, version, options.url_prefix)
+        name, packed, manifest = publishable(titles, version, options.url_prefix, options.accept_shrink)
     except BuildError as error:
         sys.exit(f"Not published: {error}")
     options.out.mkdir(parents=True, exist_ok=True)
