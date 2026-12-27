@@ -1,0 +1,46 @@
+name: Weekly title list
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      accept_shrink:
+        description: Publish even if the list is over 10% smaller
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency: weekly
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHRINK: ${{ inputs.accept_shrink && '--accept-shrink' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest
+      - name: Build and check the list
+        run: python3 build_titles.py out --url-prefix "https://github.com/$GITHUB_REPOSITORY/releases/download" $SHRINK
+      - name: Publish it
+        run: |
+          version=$(jq -r .version out/manifest.json)
+          notes="$(jq -r '"\(.films) films and \(.shows) shows."' out/manifest.json) Data from Wikidata, CC0."
+          gh release create "$version" out/* --draft --target "$GITHUB_SHA" --title "$version" --notes "$notes"
+          gh release edit "$version" --draft=false --latest
+      - name: Save the counts for next week's check
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stats.json
+          git commit --allow-empty -m "data: counts of $(jq -r .version out/manifest.json)"
+          git push
+      - name: Keep the last 8 lists
+        run: |
+          gh release list --limit 100 --exclude-drafts --json tagName --jq '.[8:][].tagName' |
+            while read -r tag; do gh release delete "$tag" --yes --cleanup-tag; done

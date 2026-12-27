@@ -1,0 +1,11 @@
+[
+  {"id": 42198, "kind": "film", "name": "Heat", "year": 1995},
+  {"id": 184843, "kind": "film", "name": "Blade Runner", "year": 1982},
+  {"id": 110203, "kind": "film", "name": "Collateral", "year": 2004},
+  {"id": 113396073, "kind": "film", "name": "Kuolleet lehdet", "year": 2023},
+  {"id": 7769684, "kind": "film", "name": "Häjyt", "year": 1999},
+  {"id": 155653, "kind": "film", "name": "Spirited Away", "year": 2001},
+  {"id": 68934496, "kind": "film", "name": "Spider-Man: No Way Home", "year": 2021},
+  {"id": 1079, "kind": "show", "name": "Breaking Bad", "year": 2008, "tvmaze": 169},
+  {"id": 79784, "kind": "show", "name": "Friends", "year": 1994, "tvmaze": 431}
+]
