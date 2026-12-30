@@ -25,7 +25,7 @@ Tap the title on the timeline and change Length. For a show, you can use the sam
 
 ## My diary isn't syncing
 
-Open Settings in Watchspan and look under iCloud. It tells when the diary last synced and what to do if it can't. You have to be signed in to iCloud on the iPhone, and iCloud has to be on for Watchspan.
+Open Settings in Watchspan and look under iCloud. It tells when the diary last synced, or that syncing has failed. You have to be signed in to iCloud on the iPhone, and iCloud has to be on for Watchspan.
 
 ## I have a new iPhone
 
@@ -61,7 +61,7 @@ Napauta nimeä aikajanalla ja muuta kohtaa Kesto. Sarjassa voit käyttää samaa
 
 ## Päiväkirja ei synkronoidu
 
-Avaa Watchspanin asetukset ja katso kohtaa iCloud. Siinä näkyy, milloin päiväkirja on viimeksi synkronoitu ja mitä voit tehdä, jos se ei onnistu. iPhonessa pitää olla kirjauduttu iCloudiin, ja iCloudin pitää olla sallittu Watchspanille.
+Avaa Watchspanin asetukset ja katso kohtaa iCloud. Siinä näkyy, milloin päiväkirja on viimeksi synkronoitu tai että synkronointi ei ole onnistunut. iPhonessa pitää olla kirjauduttu iCloudiin, ja iCloudin pitää olla sallittu Watchspanille.
 
 ## Sain uuden iPhonen
 

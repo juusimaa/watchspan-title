@@ -17,7 +17,7 @@ Files you import from Netflix or Letterboxd are read on your iPhone. The files t
 
 ## What the app asks from other services
 
-- TVmaze gives the app the names, numbers, air dates and lengths of episodes. For this, the app sends TVmaze the number of the show. When you search for a title and the list on your iPhone has fewer than five matching shows, the app also sends TVmaze what you typed. This can happen when you are looking for a film, too.
+- TVmaze gives the app the names, numbers, air dates and lengths of episodes. For this, the app sends TVmaze the number of the show. When you search for a title and the list on your iPhone has fewer than five matching shows, the app also sends TVmaze what you typed. This can happen when you are looking for a film, too. When you match an entry to a title, the search starts with the name in your diary or in the imported file, and that name can be sent in the same way.
 - GitHub gives the app a new list of titles about once a week. The app sends nothing about you or your diary with this request.
 
 Like any server on the internet, these services see the IP address the request comes from. They handle it under their own policies: see [TVmaze](https://www.tvmaze.com) and [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
@@ -60,7 +60,7 @@ Netflixistä tai Letterboxdista tuomasi tiedostot luetaan iPhonessasi. Itse tied
 
 ## Mitä sovellus kysyy muilta palveluilta
 
-- TVmazesta sovellus saa jaksojen nimet, numerot, esityspäivät ja kestot. Sitä varten sovellus lähettää TVmazelle sarjan numeron. Jos haet nimeä ja iPhonessa olevasta luettelosta löytyy alle viisi sopivaa sarjaa, sovellus lähettää TVmazelle myös kirjoittamasi hakutekstin. Näin voi käydä myös silloin, kun etsit elokuvaa.
+- TVmazesta sovellus saa jaksojen nimet, numerot, esityspäivät ja kestot. Sitä varten sovellus lähettää TVmazelle sarjan numeron. Jos haet nimeä ja iPhonessa olevasta luettelosta löytyy alle viisi sopivaa sarjaa, sovellus lähettää TVmazelle myös kirjoittamasi hakutekstin. Näin voi käydä myös silloin, kun etsit elokuvaa. Kun yhdistät kirjauksen nimiluetteloon, haku alkaa nimellä, joka on päiväkirjassasi tai tuodussa tiedostossa, ja sekin voidaan lähettää samalla tavalla.
 - GitHubista sovellus hakee uuden nimiluettelon noin kerran viikossa. Pyynnössä ei ole tietoja sinusta tai päiväkirjastasi.
 
 Kuten kaikki verkkopalvelimet, nämä palvelut näkevät IP-osoitteen, josta pyyntö tulee. Ne käsittelevät sitä omien käytäntöjensä mukaan: katso [TVmaze](https://www.tvmaze.com) ja [GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
