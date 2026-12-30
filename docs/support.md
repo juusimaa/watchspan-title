@@ -5,13 +5,13 @@ title: Support
 
 [Suomeksi](#suomeksi)
 
-Write to [SUPPORT_EMAIL](mailto:SUPPORT_EMAIL) in English or Finnish. If something went wrong, tell what you did and what happened, and add a screenshot if you can.
+Write to [SUPPORT_EMAIL](mailto:SUPPORT_EMAIL) in English or Finnish. If something went wrong, describe what you did and what happened. A screenshot helps.
 
-## How do I bring my Netflix history?
+## How do I import my Netflix history?
 
-Open Settings in Watchspan and choose Import from Netflix. The steps there show where to download the file, which has to be done in a browser. Each Netflix profile has its own file, and you can import them one after another.
+Open Settings in Watchspan and choose Import from Netflix. The steps there show where to get the file. You have to download it in a browser. Each Netflix profile has its own file, and you can import them one after another.
 
-## How do I bring my Letterboxd diary?
+## How do I import my Letterboxd diary?
 
 Open Settings and choose Import from Letterboxd. Letterboxd gives you a ZIP file. Tap it in the Files app to unpack it, then choose diary.csv from the folder.
 
@@ -25,15 +25,15 @@ Tap the title on the timeline and change Length. For a show, you can use the sam
 
 ## My diary isn't syncing
 
-Open Settings in Watchspan and look under iCloud. It tells when the diary last synced, or that syncing has failed. You have to be signed in to iCloud on the iPhone, and iCloud has to be on for Watchspan.
+Open Settings in Watchspan and look under iCloud. You see there when the diary last synced, or that syncing has failed. Check that you are signed in to iCloud on the iPhone and that iCloud is on for Watchspan.
 
 ## I have a new iPhone
 
-Sign in with the same Apple Account and install Watchspan. Your diary comes from iCloud, which can take a while. Wait until it appears before you import anything.
+Sign in with the same Apple Account and install Watchspan. Your diary comes back from iCloud, but it can take a while. Don't import anything before it has appeared.
 
-## How do I get my diary out?
+## How do I export my diary?
 
-Open Settings and choose Export as a file. You get a CSV file, which opens in a spreadsheet. Watchspan can also read it back, if you keep the original file.
+Open Settings and choose Export as a file. You get a CSV file that opens in a spreadsheet. Watchspan can import it again, as long as you keep the original and don't save over it in the spreadsheet.
 
 <div lang="fi" markdown="1">
 
@@ -41,11 +41,11 @@ Open Settings and choose Export as a file. You get a CSV file, which opens in a 
 
 ## Tuki
 
-Kirjoita osoitteeseen [SUPPORT_EMAIL](mailto:SUPPORT_EMAIL) suomeksi tai englanniksi. Jos jokin meni vikaan, kerro, mitä teit ja mitä tapahtui, ja liitä mukaan kuvakaappaus, jos voit.
+Kirjoita osoitteeseen [SUPPORT_EMAIL](mailto:SUPPORT_EMAIL) suomeksi tai englanniksi. Jos jokin meni vikaan, kerro, mitä teit ja mitä tapahtui. Kuvakaappauksesta on apua.
 
 ## Miten tuon Netflix-historiani?
 
-Avaa Watchspanin asetukset ja valitse Tuo Netflixistä. Ohjeet näyttävät, mistä tiedoston saa. Se pitää ladata selaimessa. Jokaisella Netflix-profiililla on oma tiedostonsa, ja voit tuoda ne peräkkäin.
+Avaa Watchspanin asetukset ja valitse Tuo Netflixistä. Ohjeissa kerrotaan, mistä tiedoston saa. Lataa se selaimessa. Jokaisella Netflix-profiililla on oma tiedostonsa, ja voit tuoda ne peräkkäin.
 
 ## Miten tuon Letterboxd-päiväkirjani?
 
@@ -55,20 +55,20 @@ Avaa asetukset ja valitse Tuo Letterboxdista. Letterboxdista saat ZIP-tiedoston.
 
 Kokeile alkukielistä, englanninkielistä tai suomenkielistä nimeä. Jos nimeä ei vieläkään löydy, valitse tulosten alta Lisää elokuvana tai Lisää sarjana. Voit yhdistää sen nimiluetteloon myöhemmin napauttamalla sitä aikajanalla.
 
-## Kesto on väärin tai puuttuu
+## Kesto on väärä tai puuttuu
 
 Napauta nimeä aikajanalla ja muuta kohtaa Kesto. Sarjassa voit käyttää samaa kestoa kaikille jaksoille.
 
 ## Päiväkirja ei synkronoidu
 
-Avaa Watchspanin asetukset ja katso kohtaa iCloud. Siinä näkyy, milloin päiväkirja on viimeksi synkronoitu tai että synkronointi ei ole onnistunut. iPhonessa pitää olla kirjauduttu iCloudiin, ja iCloudin pitää olla sallittu Watchspanille.
+Avaa Watchspanin asetukset ja katso kohtaa iCloud. Siinä näkyy, milloin päiväkirja on viimeksi synkronoitu tai että synkronointi ei ole onnistunut. Tarkista, että olet kirjautunut iPhonessa iCloudiin ja että iCloud on sallittu Watchspanille.
 
 ## Sain uuden iPhonen
 
-Kirjaudu samalla Apple-tilillä ja asenna Watchspan. Päiväkirja tulee iCloudista, mutta siinä voi kestää hetki. Odota, että se ilmestyy, ennen kuin tuot mitään.
+Kirjaudu samalla Apple-tilillä ja asenna Watchspan. Päiväkirja palaa iCloudista, mutta siinä voi kestää hetki. Älä tuo mitään, ennen kuin se on ilmestynyt.
 
-## Miten saan päiväkirjani ulos sovelluksesta?
+## Miten vien päiväkirjani tiedostoon?
 
-Avaa asetukset ja valitse Vie tiedostona. Saat CSV-tiedoston, joka avautuu taulukko-ohjelmassa. Watchspan osaa myös lukea sen takaisin, kun säilytät alkuperäisen tiedoston.
+Avaa asetukset ja valitse Vie tiedostona. Saat CSV-tiedoston, joka avautuu taulukko-ohjelmassa. Voit myös tuoda sen takaisin Watchspaniin, kunhan säilytät alkuperäisen etkä tallenna sen päälle taulukko-ohjelmassa.
 
 </div>
