@@ -5,7 +5,7 @@ title: Support
 
 [Suomeksi](#suomeksi)
 
-Write to [SUPPORT_EMAIL](mailto:SUPPORT_EMAIL) in English or Finnish. If something went wrong, describe what you did and what happened. A screenshot helps.
+Write to [watchspan.plunging155@simplelogin.com](mailto:watchspan.plunging155@simplelogin.com) in English or Finnish. If something went wrong, describe what you did and what happened. A screenshot helps.
 
 ## How do I import my Netflix history?
 
@@ -41,7 +41,7 @@ Open Settings and choose Export as a file. You get a CSV file that opens in a sp
 
 ## Tuki
 
-Kirjoita osoitteeseen [SUPPORT_EMAIL](mailto:SUPPORT_EMAIL) suomeksi tai englanniksi. Jos jokin meni vikaan, kerro, mitä teit ja mitä tapahtui. Kuvakaappauksesta on apua.
+Kirjoita osoitteeseen [watchspan.plunging155@simplelogin.com](mailto:watchspan.plunging155@simplelogin.com) suomeksi tai englanniksi. Jos jokin meni vikaan, kerro, mitä teit ja mitä tapahtui. Kuvakaappauksesta on apua.
 
 ## Miten tuon Netflix-historiani?
 

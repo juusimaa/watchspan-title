@@ -5,7 +5,7 @@ title: Privacy policy
 
 [Suomeksi](#suomeksi)
 
-This policy covers the Watchspan app for iPhone. It was last changed on 30 December 2026.
+This policy covers the Watchspan app for iPhone. It was last changed on 31 December 2026.
 
 Watchspan is made by Jouni Uusimaa. The app doesn't send your data to the developer, who has no server that collects it. You don't need an account, and there are no adverts, analytics or tracking.
 
@@ -40,7 +40,7 @@ To get a copy of your diary, open Settings in Watchspan and choose Export as a f
 
 ## Changes and questions
 
-If this policy changes, you will find the new version on this page. Send questions to [SUPPORT_EMAIL](mailto:SUPPORT_EMAIL).
+If this policy changes, you will find the new version on this page. Send questions to [watchspan.plunging155@simplelogin.com](mailto:watchspan.plunging155@simplelogin.com).
 
 <div lang="fi" markdown="1">
 
@@ -48,7 +48,7 @@ If this policy changes, you will find the new version on this page. Send questio
 
 ## Tietosuojakäytäntö
 
-Tämä käytäntö koskee iPhone-sovellusta Watchspan. Sitä on muutettu viimeksi 30.12.2026.
+Tämä käytäntö koskee iPhone-sovellusta Watchspan. Sitä on muutettu viimeksi 31.12.2026.
 
 Watchspanin on tehnyt Jouni Uusimaa. Sovellus ei lähetä tietojasi kehittäjälle, eikä kehittäjällä ole palvelinta, joka keräisi niitä. Käyttäjätiliä ei tarvita, eikä sovelluksessa ole mainoksia, analytiikkaa tai seurantaa.
 
@@ -83,6 +83,6 @@ Saat päiväkirjasta kopion Watchspanin asetuksista kohdasta Vie tiedostona.
 
 ## Muutokset ja kysymykset
 
-Jos käytäntö muuttuu, löydät uuden version tältä sivulta. Lähetä kysymykset osoitteeseen [SUPPORT_EMAIL](mailto:SUPPORT_EMAIL).
+Jos käytäntö muuttuu, löydät uuden version tältä sivulta. Lähetä kysymykset osoitteeseen [watchspan.plunging155@simplelogin.com](mailto:watchspan.plunging155@simplelogin.com).
 
 </div>
