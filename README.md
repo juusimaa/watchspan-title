@@ -32,6 +32,11 @@ causes that, run the workflow by hand with "Publish even if the list is over 10%
 `folding-cases.json` is shared with the app, which must split titles into words the same way.
 A new database format needs a new manifest name, so that older versions of the app keep working.
 
+## Support and privacy pages
+
+`docs` holds the Watchspan app's [support page](https://juusimaa.github.io/watchspan-title/support)
+and [privacy policy](https://juusimaa.github.io/watchspan-title/privacy), published with GitHub Pages.
+
 ## Licence
 
 The code is [MIT](LICENSE). The title data comes from Wikidata and is
